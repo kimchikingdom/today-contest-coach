@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kaggle 참가 대회 9개의 마감일, 일일 제출 한도, 최고 점수를 한눈에 관리하는 정적 데일리 트래커">
+  <title>오늘의 대회 코치 — Kaggle 데일리 트래커</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <span class="app-pill">AWS Amplify Your Ideas 해커톤 출품작</span>
+        <span class="snapshot-pill">데이터 기준: 2026-12-11</span>
+      </div>
+      <h1>🏆 오늘의 대회 코치</h1>
+      <p class="subtitle">Kaggle 참가 대회 9개 · 마감일 · 일일 제출 한도 · 최고 점수를 한눈에</p>
+      <div class="meta-bar" aria-label="참가자 및 날짜 정보">
+        <span class="meta-chip">참가자 <strong>kimchikingdom</strong></span>
+        <span class="meta-chip">오늘 <strong id="today-date">불러오는 중…</strong></span>
+      </div>
+      <nav class="quick-nav" aria-label="섹션 바로가기">
+        <a href="#summary-section">오늘 요약</a>
+        <a href="#checklist-section">오늘의 체크리스트</a>
+        <a href="#competitions-section">참가 중인 대회</a>
+        <a href="#progress-section">진행 상황</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="summary-section" aria-labelledby="summary-title">
+      <div class="section-head">
+        <div>
+          <h2 id="summary-title">📊 오늘 요약</h2>
+          <p class="hint">오늘 남은 일일 제출 여유와 마감 임박 대회 현황입니다.</p>
+        </div>
+      </div>
+      <div id="summary" class="summary-cards" role="region" aria-label="오늘의 핵심 지표"></div>
+    </section>
+
+    <section id="checklist-section" aria-labelledby="checklist-title">
+      <div class="section-head">
+        <div>
+          <h2 id="checklist-title">✅ 오늘의 체크리스트</h2>
+          <p class="hint">마감일이 가까운 순서대로 정렬됩니다. D-day는 오늘(로컬 날짜 기준)부터 마감일(UTC 23:59)까지 남은 일수입니다.</p>
+        </div>
+      </div>
+      <ol id="checklist" class="checklist"></ol>
+    </section>
+
+    <section id="competitions-section" aria-labelledby="competitions-title">
+      <div class="section-head section-head-wrap">
+        <div>
+          <h2 id="competitions-title">🗂️ 참가 중인 대회</h2>
+          <p class="hint">오늘 사용한 제출 횟수는 이 브라우저(localStorage)에만 저장되며, 날짜가 바뀌면 자동으로 초기화됩니다.</p>
+        </div>
+        <div class="section-actions">
+          <button id="reset-today" class="btn-secondary" type="button">오늘 기록 초기화</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="대회 필터">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">전체 (9)</button>
+        <button type="button" class="filter-btn" data-filter="soon" aria-pressed="false">30일 이내 마감</button>
+        <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">오늘 제출 가능</button>
+        <button type="button" class="filter-btn" data-filter="attention" aria-pressed="false">대기 · 미제출 · 특이사항</button>
+      </div>
+
+      <div id="competition-list" class="card-grid"></div>
+      <p id="filter-empty" class="empty-state" hidden>선택한 조건에 해당하는 대회가 없습니다.</p>
+    </section>
+
+    <section id="progress-section" aria-labelledby="progress-title">
+      <div class="section-head">
+        <div>
+          <h2 id="progress-title">📈 진행 상황 (최고 점수 · 순위)</h2>
+          <p class="hint">2026-12-11 기준 최신 확인 값입니다. 순위가 확인된 대회를 상위 백분위 순으로 먼저 표시하며, Santa 2026과 Squares in Squares는 점수가 낮을수록 좋습니다.</p>
+        </div>
+      </div>
+      <div id="progress-list" class="progress-list"></div>
+    </section>
+  </main>
+
+  <div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <p><strong>오늘의 대회 코치 v1.1</strong> — 빌드 없는 순수 정적 웹앱 (localStorage만 사용, 백엔드·외부 리소스 없음)</p>
+    <p class="footer-sub">AWS Amplify Your Ideas 해커톤 출품작 · 데이터 업데이트: 2026-12-11</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
