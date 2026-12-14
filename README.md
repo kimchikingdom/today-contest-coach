@@ -1,7 +1,9 @@
 # 오늘의 대회 코치 — Today's Contest Coach
 
-> **상태: v1.1 완성, 로컬 검증 완료 (2026-12-11).** 웹 Gemini 4 Neon(사고 수준 높음)으로 개선.
-> 라이브 URL은 아직 없습니다. GitHub 저장소 생성과 Amplify 배포가 다음 단계입니다.
+> **상태: v1.1 완성, AWS Amplify 배포 완료 (2026-12-14).** 웹 Gemini 4 Neon(사고 수준 높음)으로 개선.
+> 라이브 URL: https://today-contest-coach.amplify.app/
+> GitHub 저장소: https://github.com/kimchikingdom/today-contest-coach
+> 데이터 기준일: 2026-12-14 (확정 최고 기록 스냅샷)
 
 AWS Amplify Your Ideas 해커톤(#daily-life-enhancement) 출품용 웹앱입니다.
 Kaggle 참가자 **kimchikingdom**이 참가 중인 대회 9개의 마감일, 일일 제출 한도,
@@ -9,9 +11,10 @@ Kaggle 참가자 **kimchikingdom**이 참가 중인 대회 9개의 마감일, �
 
 ## v1.1 변경 사항 (2026-12-11, 웹 Gemini)
 
-- 대회 데이터 2026-12-11 기준 업데이트: Santa 125,213 · Pokémon 942.4(222위) ·
-  Squares 23.019 · Generalist Gaming Agent 0.027 · Enveda 새 커널 제출 대기 중 ·
-  NFL Writeup 제출 완료(v7 커널)
+- 대회 데이터 2026-12-14 기준 업데이트: Santa 124,502(669위) · Pokémon 920.7 ·
+  Squares 22.0743919049(222위) · Generalist Gaming Agent 0.042 · Enveda 0.532 ·
+  Name That LLM 0.588 · Quantum 1.59870 · NFL Writeup 제출 완료(v8 커널) ·
+  Physical Engineering 미제출
 - 필터 바(전체 / 30일 이내 마감 / 오늘 제출 가능 / 대기·미제출·특이사항) 추가
 - D-day 배지, 제출 사용량 프로그레스 바, 순위 백분위 표시 개선
 - 접근성 개선: skip-link, aria-live 상태 알림, prefers-reduced-motion 대응
@@ -44,19 +47,19 @@ python3 -m http.server 8000
 
 ## 데이터 출처
 
-대회 정보는 2026-12-11 기준 Kaggle API 확인 값입니다.
+대회 정보는 2026-12-14 기준 Kaggle API 확인 값입니다.
 출처: `~/workspace/kaggle_work/participating_competitions.md`.
 최고 점수/순위는 정적 데이터이며, Kaggle API와 자동 연동되지 않습니다.
 
 ## 해커톤 제출을 위해 아직 부족한 것
 
-1. **GitHub 저장소 + README** — 저장소가 아직 없습니다.
-2. **AWS 계정 확인 및 Amplify 배포 + 라이브 공개 URL** — 심사 기간 동안 공개 URL 유지 필요.
+1. ~~GitHub 저장소 + README~~ — 완료 (2026-12-11, kimchikingdom/today-contest-coach).
+2. ~~AWS Amplify 배포 + 라이브 공개 URL~~ — 완료 (2026-12-14, https://today-contest-coach.amplify.app/). 심사 기간 동안 공개 URL 유지 필요.
 3. **Amplify 스킬 설치 증명** — AWS Agent Toolkit에 Amplify 스킬을 설치하고
    사용했다는 증명이 제출 요건입니다.
-4. **데모 영상 (3분 이내)** — 미제작.
-5. **500단어 이상 아티클** — 미작성.
-6. **생년월일(DOB)** — 18세 이상 자격 확인용. 미제공(추측 금지).
+4. **데모 영상 (3분 이내)** — 대본 준비됨 (`DEMO_VIDEO_SCRIPT.md`, 목표 2분 30초). 라이브 URL로 녹화 예정.
+5. **500단어 이상 아티클** — 초안 준비됨 (`ARTICLE.md`, 2026-12-14 기준 갱신, 라이브 URL 포함).
+6. ~~생년월일(DOB)~~ — 제공 완료 (2026-12-13, 18세 이상 자격 확인용).
 
 ## 제출 마감
 
